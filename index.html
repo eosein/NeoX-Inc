@@ -1047,6 +1047,7 @@ img,video{-webkit-user-drag:none;user-drag:none}
         <div class="section-head" style="margin-bottom:20px" data-reveal>
           <span class="eyebrow"><span class="dot"></span><span data-i18n="community_tag">Comunidade</span></span>
           <h2 class="section-title" style="font-size:clamp(1.4rem,3vw,2rem)"><span data-i18n="community_title">Grupo e Discord</span></h2>
+          <p class="game-sub" id="community-stats-updated" style="margin-top:.7rem"></p>
         </div>
 
         <div class="community-grid stagger" data-stagger>
@@ -1136,9 +1137,9 @@ img,video{-webkit-user-drag:none;user-drag:none}
             <p class="game-desc" data-i18n="game_2_desc">Simulador de clique de anime. Em desenvolvimento.</p>
           </div>
           <div class="game-actions">
-            <a href="https://www.roblox.com/pt/games/111173250236559/Anime-Crash" target="_blank" rel="noopener noreferrer" class="btn btn-soft">
-              <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span data-i18n="btn_preview">Ver Projeto</span>
-            </a>
+            <button type="button" disabled class="btn btn-quiet">
+              <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="play_soon">Play Now Coming Soon</span>
+            </button>
             <button type="button" disabled class="btn btn-quiet">
               <svg class="icon" aria-hidden="true"><use href="#i-discord"/></svg><span data-i18n="discord_soon">Discord Coming Soon</span>
             </button>
@@ -1185,11 +1186,11 @@ img,video{-webkit-user-drag:none;user-drag:none}
             <p class="game-desc" data-i18n="game_4_desc">Um novo projeto da NeoX está a caminho. Acompanhe no Discord para ser o primeiro a saber.</p>
           </div>
           <div class="game-actions">
-            <a href="https://discord.gg/animeparadisee" target="_blank" rel="noopener noreferrer" class="btn btn-soft">
-              <svg class="icon" aria-hidden="true"><use href="#i-discord"/></svg><span data-i18n="secret_follow">Acompanhar no Discord</span>
-            </a>
             <button type="button" disabled class="btn btn-quiet">
-              <svg class="icon" aria-hidden="true"><use href="#i-gamepad"/></svg><span data-i18n="secret_btn">Revelação em breve</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="play_soon">Play Now Coming Soon</span>
+            </button>
+            <button type="button" disabled class="btn btn-quiet">
+              <svg class="icon" aria-hidden="true"><use href="#i-discord"/></svg><span data-i18n="discord_soon">Discord Coming Soon</span>
             </button>
           </div>
         </article>
@@ -1736,7 +1737,7 @@ window.NEOX_CONFIG = Object.freeze({
       game_3_desc: 'Ranks, missões e recompensas diárias, com paraquedas, loot boxes e avatares para coletar.',
       game_4_desc: 'Um novo projeto da NeoX está a caminho. Acompanhe no Discord para ser o primeiro a saber.',
       secret_title: 'Jogo secreto', secret_note: 'Nome revelado em breve.', secret_follow: 'Acompanhar no Discord', secret_btn: 'Revelação em breve',
-      btn_play: 'Jogar Agora', btn_preview: 'Ver Projeto', game_discord: 'Game Discord', discord_soon: 'Discord Coming Soon',
+      btn_play: 'Jogar Agora', play_soon: 'Play Now Coming Soon', btn_preview: 'Ver Projeto', game_discord: 'Game Discord', discord_soon: 'Discord Coming Soon',
       media_tag: 'Vídeos e imagens', media_title: 'Gameplay',
       media_subtitle: 'Trechos de gameplay e imagens dos jogos.',
       ac_1_title: 'Combate & Movimento', ac_2_title: 'Missões & Recompensas', ac_3_title: 'Árvore de Habilidades',
@@ -1796,7 +1797,7 @@ window.NEOX_CONFIG = Object.freeze({
       game_3_desc: 'Ranks, missions and daily rewards, with parachutes, loot boxes and avatars to collect.',
       game_4_desc: 'A new NeoX project is on the way. Follow us on Discord to be the first to know.',
       secret_title: 'Secret game', secret_note: 'Name revealed soon.', secret_follow: 'Follow on Discord', secret_btn: 'Reveal coming soon',
-      btn_play: 'Play Now', btn_preview: 'View Project', game_discord: 'Game Discord', discord_soon: 'Discord Coming Soon',
+      btn_play: 'Play Now', play_soon: 'Play Now Coming Soon', btn_preview: 'View Project', game_discord: 'Game Discord', discord_soon: 'Discord Coming Soon',
       media_tag: 'Videos and images', media_title: 'Gameplay',
       media_subtitle: 'Gameplay clips and images from the games.',
       ac_1_title: 'Combat & Movement', ac_2_title: 'Missions & Rewards', ac_3_title: 'Skill Tree',
@@ -1883,7 +1884,7 @@ window.NEOX_CONFIG = Object.freeze({
   let lastLiveAt = 0;
 
   /* Membros da comunidade (grupo do Roblox e Discord) */
-  const community = { group: null, discord: null };
+  const community = { group: null, discord: null, updatedAt: 0, source: null, failed: false };
 
   /* ---------------- Números ---------------- */
   const nfCache = {};
@@ -1979,6 +1980,7 @@ window.NEOX_CONFIG = Object.freeze({
     if (stats.loaded) renderStats();
     renderStatsNote();
     renderCommunity();
+    renderCommunityNote();
     updateTeamStatus();
     $$('.team-card').forEach((card) => {
       const d = DEVS.find((x) => x.slug === card.dataset.dev);
@@ -2603,17 +2605,30 @@ window.NEOX_CONFIG = Object.freeze({
   const GROUP_ID = '35039927';
   const DISCORD_INVITE = 'animeparadisee';
   const COMMUNITY_KEY = 'neox-community-v1';
-  const COMMUNITY_MS = 10000; /* atualiza a cada 10s em tempo real */
+  const COMMUNITY_MS = 15000; /* atualiza a cada 15s em tempo real */
   let communityBusy = false;
 
+  function renderCommunityNote() {
+    const el = $('#community-stats-updated');
+    if (!el) return;
+    const t = dict();
+    if (community.updatedAt) {
+      const time = new Date(community.updatedAt).toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      el.textContent = `${t.stats_prefix} ${time} · ${community.source === 'live' ? t.src_live : t.src_cache}`;
+    } else {
+      el.textContent = community.failed ? t.stats_unavailable : t.stats_loading;
+    }
+  }
   async function fetchGroupCount() {
     try {
-      const d = await fetchBust(`https://groups.roproxy.com/v1/groups/${GROUP_ID}`, 4500);
+      const d = await fetchBust(`https://groups.roproxy.com/v1/groups/${GROUP_ID}`, 7000);
       const n = num(d && d.memberCount);
       if (n !== null && n >= 0) return n;
     } catch (e) { /* tenta pelo serviço intermediário */ }
     const target = `https://groups.roblox.com/v1/groups/${GROUP_ID}`;
-    const d = await fetchJSON(ALLORIGINS + encodeURIComponent(target), 6000);
+    let d;
+    try { d = await fetchJSON(ALLORIGINS + encodeURIComponent(target), 9000); }
+    catch (e2) { d = await fetchJina(target, 11000); }
     const n = num(d && d.memberCount);
     if (n === null || n < 0) throw new Error('sem membros do grupo');
     return n;
@@ -2621,8 +2636,11 @@ window.NEOX_CONFIG = Object.freeze({
   async function fetchDiscordCount() {
     const url = `https://discord.com/api/v9/invites/${DISCORD_INVITE}?with_counts=true`;
     let d;
-    try { d = await fetchBust(url, 4500); }
-    catch (e) { d = await fetchJSON(ALLORIGINS + encodeURIComponent(url), 6000); }
+    try { d = await fetchJSON(url, 7000); }
+    catch (e) {
+      try { d = await fetchJSON(ALLORIGINS + encodeURIComponent(url), 9000); }
+      catch (e2) { d = await fetchJina(url, 11000); }
+    }
     const n = num(d && d.approximate_member_count);
     if (n === null || n < 0) throw new Error('sem membros do Discord');
     return n;
@@ -2632,20 +2650,31 @@ window.NEOX_CONFIG = Object.freeze({
     communityBusy = true;
     try {
       const [g, d] = await Promise.allSettled([fetchGroupCount(), fetchDiscordCount()]);
+      const ok = g.status === 'fulfilled' || d.status === 'fulfilled';
       if (g.status === 'fulfilled') community.group = g.value;
       if (d.status === 'fulfilled') community.discord = d.value;
-      if (g.status === 'fulfilled' || d.status === 'fulfilled') store.set(COMMUNITY_KEY, { group: community.group, discord: community.discord });
-      else console.warn('[NeoX] Não deu para buscar os membros da comunidade agora.');
+      if (ok) {
+        community.updatedAt = Date.now();
+        community.source = 'live';
+        community.failed = false;
+        store.set(COMMUNITY_KEY, { group: community.group, discord: community.discord, updatedAt: community.updatedAt });
+      } else {
+        if (community.group !== null || community.discord !== null) community.source = 'cache';
+        else community.failed = true;
+        console.warn('[NeoX] Não deu para buscar os membros da comunidade agora.');
+      }
       renderCommunity();
+      renderCommunityNote();
     } finally { communityBusy = false; }
   }
   /* Mostra os últimos números salvos na hora; a busca ao vivo corrige em seguida. */
   function seedCommunity() {
     const c = store.get(COMMUNITY_KEY);
     if (!c) return;
-    const g = num(c.group), d = num(c.discord);
+    const g = num(c.group), d = num(c.discord), ts = num(c.updatedAt);
     if (g !== null && g >= 0) community.group = g;
     if (d !== null && d >= 0) community.discord = d;
+    if (ts !== null && ts > 0) { community.updatedAt = ts; community.source = 'cache'; }
   }
 
   /* ---------------- Imagens do jogo (ícones e banners ao vivo do Roblox) ---------------- */
@@ -3545,6 +3574,7 @@ window.NEOX_CONFIG = Object.freeze({
   applyLanguage(lang, false);
   initLoader();
   renderStatsNote();
+  renderCommunityNote();
   setTimeout(releaseIcons, 1800);
   setInterval(() => { if (!document.hidden) loadMedia(); }, 30000);
   setInterval(refreshCommunity, COMMUNITY_MS);
