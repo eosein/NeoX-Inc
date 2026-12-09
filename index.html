@@ -364,6 +364,8 @@ html.is-loading .intro,html.is-loading .ambient span{ animation-play-state:pause
 .game-live-word{ font-size:.78rem; font-weight:600; color:var(--muted); }
 .game-live.is-soon .game-live-num{ font-size:1.15rem; letter-spacing:-.01em; color:var(--soft); }
 .game-sub{ color:var(--muted-2); font-size:.74rem; font-weight:600; font-variant-numeric:tabular-nums; }
+.game-peak{ color:var(--muted); font-size:.74rem; font-weight:700; font-variant-numeric:tabular-nums; }
+.game-peak b{ color:var(--accent); font-weight:800; }
 .game-desc{ color:var(--muted); font-size:.88rem; line-height:1.55; }
 .game-more{ align-self:flex-start; display:inline-flex; align-items:center; gap:.4rem; padding:.3rem 0; font-size:.78rem; font-weight:700; color:var(--soft); transition:gap .5s var(--ease), color .4s ease; }
 .game-more:hover{ gap:.8rem; color:#fff; }
@@ -703,6 +705,7 @@ html.is-loading .hero h1 .grad{ animation-play-state:paused; }
 
 .to-top .icon{ animation:nudge 2.2s ease-in-out infinite; }
 @keyframes nudge{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-4px); } }
+
 
 /* ---------- Responsivo ---------- */
 @media (min-width:560px){
@@ -1110,6 +1113,7 @@ img,video{-webkit-user-drag:none;user-drag:none}
               <span class="game-live-word" data-i18n="playing_now">jogando agora</span>
             </div>
             <p class="game-sub"><span id="ap-visits">—</span> <span data-i18n="visits">visitas</span></p>
+            <p class="game-peak"><span data-i18n="peak_ccu">Peak CCU</span>: <b>6K</b></p>
             <p class="game-desc" data-i18n="game_1_desc">Explore mundos de anime, derrote inimigos para ganhar moedas e recrute campeões.</p>
             <a class="game-more" href="#/jogos/anime-paradise"><span data-i18n="gp_more">Ver perfil e números ao vivo</span> →</a>
           </div>
@@ -1131,18 +1135,18 @@ img,video{-webkit-user-drag:none;user-drag:none}
           <div class="game-body">
             <h3 class="game-title">Anime Crash</h3>
             <div class="game-live is-soon" id="cr-live">
-              <span class="game-live-num" data-i18n="soon">Em breve</span>
+              <span class="game-live-num" data-i18n="unavailable">Indisponível</span>
             </div>
-            <p class="game-sub" data-i18n="soon_note">Novidades no Discord.</p>
-            <p class="game-desc" data-i18n="game_2_desc">Simulador de clique de anime. Em desenvolvimento.</p>
+            <p class="game-peak"><span data-i18n="peak_ccu">Peak CCU</span>: <b>3K</b></p>
+            <p class="game-desc" data-i18n="game_2_desc">Simulador de clique de anime.</p>
           </div>
           <div class="game-actions">
-            <button type="button" disabled class="btn btn-quiet">
-              <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="play_soon">Play Now Coming Soon</span>
-            </button>
-            <button type="button" disabled class="btn btn-quiet">
-              <svg class="icon" aria-hidden="true"><use href="#i-discord"/></svg><span data-i18n="discord_soon">Discord Coming Soon</span>
-            </button>
+            <a href="https://www.roblox.com/games/0/Anime-Crash" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="btn_play">Jogar Agora</span>
+            </a>
+            <a href="https://discord.com/" target="_blank" rel="noopener noreferrer" class="btn btn-soft">
+              <svg class="icon" aria-hidden="true"><use href="#i-discord"/></svg><span data-i18n="official_discord_btn">Discord Oficial</span>
+            </a>
           </div>
         </article>
 
@@ -1159,6 +1163,7 @@ img,video{-webkit-user-drag:none;user-drag:none}
               <span class="game-live-word" data-i18n="playing_now">jogando agora</span>
             </div>
             <p class="game-sub"><span id="ff-visits">—</span> <span data-i18n="visits">visitas</span></p>
+            <p class="game-peak"><span data-i18n="peak_ccu">Peak CCU</span>: <b>4.5K</b></p>
             <p class="game-desc" data-i18n="game_3_desc">Ranks, missões e recompensas diárias, com paraquedas, loot boxes e avatares para coletar.</p>
             <a class="game-more" href="#/jogos/free-fire-max"><span data-i18n="gp_more">Ver perfil e números ao vivo</span> →</a>
           </div>
@@ -1397,7 +1402,7 @@ img,video{-webkit-user-drag:none;user-drag:none}
       <div class="gp-card gp-live">
         <div class="gp-label"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="gp_playing">Jogando agora</span></div>
         <span class="gp-big" id="gp-players">—</span>
-        <p class="gp-sub"><span data-i18n="gp_peak">Pico desta visita</span>: <b id="gp-peak">—</b></p>
+        <p class="gp-sub"><span data-i18n="gp_peak">Pico desta visita</span>: <b id="gp-peak">—</b> · <span data-i18n="peak_ccu">Peak CCU</span>: <b id="gp-peak-all">—</b></p>
         <div class="gp-spark">
           <svg viewBox="0 0 300 72" aria-hidden="true">
             <defs><linearGradient id="gp-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fdcec" stop-opacity=".32"/><stop offset="1" stop-color="#6fdcec" stop-opacity="0"/></linearGradient></defs>
@@ -1543,7 +1548,7 @@ window.NEOX_CONFIG = Object.freeze({
   };
   const debounce = (fn, wait = 150) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), wait); }; };
   /* Só abre links para estes sites (ou o próprio). Qualquer outro vira '#'. */
-  const LINK_HOSTS = new Set(['www.roblox.com', 'roblox.com', 'discord.gg', 'x.com']);
+  const LINK_HOSTS = new Set(['www.roblox.com', 'roblox.com', 'discord.gg', 'discord.com', 'x.com']);
   const safeHttps = (u) => {
     try { const x = new URL(u, location.href); return x.protocol === 'https:' && (x.origin === location.origin || LINK_HOSTS.has(x.hostname)) ? x.href : '#'; }
     catch (e) { return '#'; }
@@ -1742,12 +1747,12 @@ window.NEOX_CONFIG = Object.freeze({
       stats_region: 'Estatísticas NeoX Studio',
       community_tag: 'Comunidade', community_title: 'Grupo e Discord',
       group_title: 'Grupo Neo X Inc', group_desc: 'Grupo oficial dos jogos no Roblox.', group_members: 'Membros no grupo do Roblox',
-      dc_title: 'Discord da Comunidade', dc_desc: 'Servidor da comunidade no Discord.', dc_members: 'Membros no Discord',
+      dc_title: 'Discord da Comunidade', dc_desc: 'Servidores da comunidade no Discord.', dc_members: 'Membros no Discord',
       games_tag: 'Jogos', games_title: 'Nossos jogos',
       games_subtitle: 'Os jogos da NeoX no Roblox.',
       playing_now: 'jogando agora', visits: 'visitas', soon: 'Em breve', soon_note: 'Novidades no Discord.',
       game_1_desc: 'Explore mundos de anime, derrote inimigos para ganhar moedas e recrute campeões.',
-      game_2_desc: 'Simulador de clique de anime. Em desenvolvimento.',
+      game_2_desc: 'Simulador de clique de anime.',
       game_3_desc: 'Ranks, missões e recompensas diárias, com paraquedas, loot boxes e avatares para coletar.',
       game_4_desc: 'Um novo projeto da NeoX está em desenvolvimento. Mais detalhes em breve.',
       secret_title: 'Jogo secreto', secret_note: 'Nome revelado em breve.', secret_follow: 'Acompanhar no Discord', secret_btn: 'Revelação em breve',
@@ -1790,7 +1795,7 @@ window.NEOX_CONFIG = Object.freeze({
       gp_images: 'Imagens do jogo', gp_details: 'Detalhes', gp_genre: 'Gênero', gp_max: 'Jogadores por servidor', gp_upd: 'Última atualização',
       gp_wait: 'Coletando dados. O gráfico aparece em alguns segundos.', gp_tick: 'Ao vivo: atualiza a cada 5 segundos',
       title: 'NeoX Studio | Jogos no Roblox',
-      fs_tag: 'Em destaque', footer_disc: 'Estúdio independente. Sem afiliação com a Roblox Corporation.'
+      fs_tag: 'Em destaque', footer_disc: 'Estúdio independente. Sem afiliação com a Roblox Corporation.', peak_ccu: 'Peak CCU', unavailable: 'Indisponível', official_discord_btn: 'Discord Oficial'
     },
     en: {
       skip: 'Skip to content', loading: 'Loading…',
@@ -1802,12 +1807,12 @@ window.NEOX_CONFIG = Object.freeze({
       stats_region: 'NeoX Studio statistics',
       community_tag: 'Community', community_title: 'Group and Discord',
       group_title: 'Neo X Inc Group', group_desc: 'Official group for the games on Roblox.', group_members: 'Members in the Roblox group',
-      dc_title: 'Community Discord', dc_desc: 'Community server on Discord.', dc_members: 'Members on Discord',
+      dc_title: 'Community Discord', dc_desc: 'Community servers on Discord.', dc_members: 'Members on Discord',
       games_tag: 'Games', games_title: 'Our games',
       games_subtitle: 'NeoX games on Roblox.',
       playing_now: 'playing', visits: 'visits', soon: 'Coming soon', soon_note: 'News on Discord.',
       game_1_desc: 'Explore anime worlds, defeat enemies to earn coins and recruit champions.',
-      game_2_desc: 'Anime clicker simulator. In development.',
+      game_2_desc: 'Anime clicker simulator.',
       game_3_desc: 'Ranks, missions and daily rewards, with parachutes, loot boxes and avatars to collect.',
       game_4_desc: 'A new NeoX project is in development. More details coming soon.',
       secret_title: 'Secret game', secret_note: 'Name revealed soon.', secret_follow: 'Follow on Discord', secret_btn: 'Reveal coming soon',
@@ -1850,7 +1855,7 @@ window.NEOX_CONFIG = Object.freeze({
       gp_images: 'Game images', gp_details: 'Details', gp_genre: 'Genre', gp_max: 'Players per server', gp_upd: 'Last update',
       gp_wait: 'Collecting data. The chart shows up in a few seconds.', gp_tick: 'Live: updates every 5 seconds',
       title: 'NeoX Studio | Games on Roblox',
-      fs_tag: 'Featured', footer_disc: 'Independent studio. Not affiliated with Roblox Corporation.'
+      fs_tag: 'Featured', footer_disc: 'Independent studio. Not affiliated with Roblox Corporation.', peak_ccu: 'Peak CCU', unavailable: 'Unavailable', official_discord_btn: 'Official Discord'
     }
   };
 
@@ -1879,8 +1884,8 @@ window.NEOX_CONFIG = Object.freeze({
     ff: { universe: '7139435866', soon: false }
   };
   const GAME_PAGES = Object.freeze({
-    ap: { slug: 'anime-paradise', name: 'Anime Paradise', img: 'assets/anime-paradise.png' + AV, pos: '50% 50%', desc: 'game_1_desc', play: 'https://www.roblox.com/pt/games/96665881849072/Anime-Paradise', dc: 'https://discord.gg/yACDzUah8Z' },
-    ff: { slug: 'free-fire-max', name: 'FREE FIRE MAX', img: 'assets/free-fire-max.png' + AV, pos: '62% 50%', desc: 'game_3_desc', play: 'https://www.roblox.com/pt/games/93233198656969/FREE-FIRE-MAX', dc: '' }
+    ap: { slug: 'anime-paradise', name: 'Anime Paradise', img: 'assets/anime-paradise.png' + AV, pos: '50% 50%', desc: 'game_1_desc', play: 'https://www.roblox.com/pt/games/96665881849072/Anime-Paradise', dc: 'https://discord.gg/yACDzUah8Z', peakCcu: '6K' },
+    ff: { slug: 'free-fire-max', name: 'FREE FIRE MAX', img: 'assets/free-fire-max.png' + AV, pos: '62% 50%', desc: 'game_3_desc', play: 'https://www.roblox.com/pt/games/93233198656969/FREE-FIRE-MAX', dc: '', peakCcu: '4.5K' }
   });
   const UNIVERSE_TO_KEY = Object.assign(Object.create(null), Object.fromEntries(Object.entries(GAMES).map(([key, g]) => [g.universe, key])));
   const FIELDS = ['playing', 'visits', 'favorites', 'likes', 'dislikes'];
@@ -2617,7 +2622,7 @@ window.NEOX_CONFIG = Object.freeze({
 
   /* ---------------- Membros da comunidade: grupo do Roblox e Discord ---------------- */
   const GROUP_ID = '35039927';
-  const DISCORD_INVITE = 'animeparadisee';
+  const DISCORD_INVITES = ['animeparadisee', '4ACnyKR8HQ'];
   const COMMUNITY_KEY = 'neox-community-v1';
   const COMMUNITY_MS = 5000; /* atualiza a cada 5s em tempo real */
   let communityBusy = false;
@@ -2655,8 +2660,8 @@ window.NEOX_CONFIG = Object.freeze({
       return parse(await fetchJina(target, 9000));
     }
   }
-  async function fetchDiscordCount() {
-    const url = `https://discord.com/api/v9/invites/${DISCORD_INVITE}?with_counts=true`;
+  async function fetchSingleDiscord(code) {
+    const url = `https://discord.com/api/v9/invites/${code}?with_counts=true`;
     const parse = (d) => {
       const n = num(d && d.approximate_member_count);
       if (n === null || n < 0) throw new Error('sem membros do Discord');
@@ -2670,6 +2675,12 @@ window.NEOX_CONFIG = Object.freeze({
     } catch (e) {
       return parse(await fetchJina(url, 9000));
     }
+  }
+  async function fetchDiscordCount() {
+    const results = await Promise.allSettled(DISCORD_INVITES.map(fetchSingleDiscord));
+    const counts = results.filter((r) => r.status === 'fulfilled').map((r) => r.value);
+    if (!counts.length) throw new Error('sem membros do Discord');
+    return counts.reduce((sum, n) => sum + n, 0);
   }
   async function refreshCommunity() {
     if (communityBusy || document.hidden) return;
@@ -3173,6 +3184,7 @@ window.NEOX_CONFIG = Object.freeze({
     $('#gp-dc').hidden = !g.dc;
     if (g.dc) $('#gp-dc').href = safeHttps(g.dc);
     $('#gp-dc-off').hidden = !!g.dc;
+    const peakAll = $('#gp-peak-all'); if (peakAll) peakAll.textContent = g.peakCcu || '—';
     document.title = `${g.name} | NeoX Studio`;
     renderStrip();
   }
