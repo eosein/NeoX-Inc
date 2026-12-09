@@ -364,8 +364,9 @@ html.is-loading .intro,html.is-loading .ambient span{ animation-play-state:pause
 .game-live-word{ font-size:.78rem; font-weight:600; color:var(--muted); }
 .game-live.is-soon .game-live-num{ font-size:1.15rem; letter-spacing:-.01em; color:var(--soft); }
 .game-sub{ color:var(--muted-2); font-size:.74rem; font-weight:600; font-variant-numeric:tabular-nums; }
-.game-peak{ color:var(--muted); font-size:.74rem; font-weight:700; font-variant-numeric:tabular-nums; }
-.game-peak b{ color:var(--accent); font-weight:800; }
+.game-peak-row{ margin-top:-.15rem; }
+.gp-peak-row{ display:flex; align-items:center; gap:.45rem; margin-top:.75rem; }
+.gp-peak-row .game-live-num{ font-size:1.45rem; }
 .game-desc{ color:var(--muted); font-size:.88rem; line-height:1.55; }
 .game-more{ align-self:flex-start; display:inline-flex; align-items:center; gap:.4rem; padding:.3rem 0; font-size:.78rem; font-weight:700; color:var(--soft); transition:gap .5s var(--ease), color .4s ease; }
 .game-more:hover{ gap:.8rem; color:#fff; }
@@ -1113,7 +1114,11 @@ img,video{-webkit-user-drag:none;user-drag:none}
               <span class="game-live-word" data-i18n="playing_now">jogando agora</span>
             </div>
             <p class="game-sub"><span id="ap-visits">—</span> <span data-i18n="visits">visitas</span></p>
-            <p class="game-peak"><span data-i18n="peak_ccu">Peak CCU</span>: <b>6K</b></p>
+            <div class="game-live game-peak-row">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span class="game-live-num">6K</span>
+              <span class="game-live-word" data-i18n="peak_ccu">Peak CCU</span>
+            </div>
             <p class="game-desc" data-i18n="game_1_desc">Explore mundos de anime, derrote inimigos para ganhar moedas e recrute campeões.</p>
             <a class="game-more" href="#/jogos/anime-paradise"><span data-i18n="gp_more">Ver perfil e números ao vivo</span> →</a>
           </div>
@@ -1137,8 +1142,12 @@ img,video{-webkit-user-drag:none;user-drag:none}
             <div class="game-live is-soon" id="cr-live">
               <span class="game-live-num" data-i18n="unavailable">Indisponível</span>
             </div>
-            <p class="game-peak"><span data-i18n="peak_ccu">Peak CCU</span>: <b>3K</b></p>
-            <p class="game-desc" data-i18n="game_2_desc">Simulador de clique de anime.</p>
+            <div class="game-live game-peak-row">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span class="game-live-num">3K</span>
+              <span class="game-live-word" data-i18n="peak_ccu">Peak CCU</span>
+            </div>
+            <p class="game-desc" data-i18n="game_2_desc">Simulador de clique de anime. Viva aventuras épicas, desbloqueie habilidades e derrote chefes poderosos.</p>
           </div>
           <div class="game-actions">
             <a href="https://www.roblox.com/games/0/Anime-Crash" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
@@ -1163,7 +1172,11 @@ img,video{-webkit-user-drag:none;user-drag:none}
               <span class="game-live-word" data-i18n="playing_now">jogando agora</span>
             </div>
             <p class="game-sub"><span id="ff-visits">—</span> <span data-i18n="visits">visitas</span></p>
-            <p class="game-peak"><span data-i18n="peak_ccu">Peak CCU</span>: <b>4.5K</b></p>
+            <div class="game-live game-peak-row">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span class="game-live-num">4.5K</span>
+              <span class="game-live-word" data-i18n="peak_ccu">Peak CCU</span>
+            </div>
             <p class="game-desc" data-i18n="game_3_desc">Ranks, missões e recompensas diárias, com paraquedas, loot boxes e avatares para coletar.</p>
             <a class="game-more" href="#/jogos/free-fire-max"><span data-i18n="gp_more">Ver perfil e números ao vivo</span> →</a>
           </div>
@@ -1402,7 +1415,12 @@ img,video{-webkit-user-drag:none;user-drag:none}
       <div class="gp-card gp-live">
         <div class="gp-label"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="gp_playing">Jogando agora</span></div>
         <span class="gp-big" id="gp-players">—</span>
-        <p class="gp-sub"><span data-i18n="gp_peak">Pico desta visita</span>: <b id="gp-peak">—</b> · <span data-i18n="peak_ccu">Peak CCU</span>: <b id="gp-peak-all">—</b></p>
+        <p class="gp-sub"><span data-i18n="gp_peak">Pico desta visita</span>: <b id="gp-peak">—</b></p>
+        <div class="gp-peak-row">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span class="game-live-num" id="gp-peak-all">—</span>
+          <span class="game-live-word" data-i18n="peak_ccu">Peak CCU</span>
+        </div>
         <div class="gp-spark">
           <svg viewBox="0 0 300 72" aria-hidden="true">
             <defs><linearGradient id="gp-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fdcec" stop-opacity=".32"/><stop offset="1" stop-color="#6fdcec" stop-opacity="0"/></linearGradient></defs>
@@ -1752,7 +1770,7 @@ window.NEOX_CONFIG = Object.freeze({
       games_subtitle: 'Os jogos da NeoX no Roblox.',
       playing_now: 'jogando agora', visits: 'visitas', soon: 'Em breve', soon_note: 'Novidades no Discord.',
       game_1_desc: 'Explore mundos de anime, derrote inimigos para ganhar moedas e recrute campeões.',
-      game_2_desc: 'Simulador de clique de anime.',
+      game_2_desc: 'Simulador de clique de anime. Viva aventuras épicas, desbloqueie habilidades e derrote chefes poderosos.',
       game_3_desc: 'Ranks, missões e recompensas diárias, com paraquedas, loot boxes e avatares para coletar.',
       game_4_desc: 'Um novo projeto da NeoX está em desenvolvimento. Mais detalhes em breve.',
       secret_title: 'Jogo secreto', secret_note: 'Nome revelado em breve.', secret_follow: 'Acompanhar no Discord', secret_btn: 'Revelação em breve',
@@ -1812,7 +1830,7 @@ window.NEOX_CONFIG = Object.freeze({
       games_subtitle: 'NeoX games on Roblox.',
       playing_now: 'playing', visits: 'visits', soon: 'Coming soon', soon_note: 'News on Discord.',
       game_1_desc: 'Explore anime worlds, defeat enemies to earn coins and recruit champions.',
-      game_2_desc: 'Anime clicker simulator.',
+      game_2_desc: 'Anime clicker simulator. Live epic adventures, unlock abilities and defeat powerful bosses.',
       game_3_desc: 'Ranks, missions and daily rewards, with parachutes, loot boxes and avatars to collect.',
       game_4_desc: 'A new NeoX project is in development. More details coming soon.',
       secret_title: 'Secret game', secret_note: 'Name revealed soon.', secret_follow: 'Follow on Discord', secret_btn: 'Reveal coming soon',
