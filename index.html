@@ -672,7 +672,6 @@ html.is-loading .site-header{ animation-play-state:paused; }
 .view-page.is-enter .dp-person:nth-child(8){ animation-delay:.99s; }
 .view-page.is-enter .dp-person:nth-child(9){ animation-delay:1.06s; }
 .view-page.is-enter .dp-person:nth-child(10){ animation-delay:1.13s; }
-.view-page.is-enter .dp-person:nth-child(11){ animation-delay:1.20s; }
 
 .main-nav .nav-link,.header-actions > *{ animation:fade-up .8s var(--ease) backwards; }
 .main-nav .nav-link:nth-child(1){ animation-delay:.25s } .main-nav .nav-link:nth-child(2){ animation-delay:.31s }
@@ -1187,26 +1186,26 @@ img,video{-webkit-user-drag:none;user-drag:none}
           </div>
         </article>
 
-        <!-- Novo jogo (secreto) -->
+        <!-- Anime Paradise X -->
         <article class="game-card panel card-hover" data-game="sx" data-reveal="flip" style="--d:480ms">
           <div class="game-media">
-            <img src="assets/secret-game.png" alt="Novo jogo da NeoX (secreto)" data-i18n-alt="alt_secret" width="600" height="600" loading="lazy" decoding="async">
+            <img src="assets/anime-paradise-x.png" alt="Anime Paradise X" data-i18n-alt="alt_secret" width="600" height="600" loading="lazy" decoding="async">
           </div>
           <div class="game-body">
-            <h3 class="game-title" data-i18n="secret_title">Jogo secreto</h3>
+            <h3 class="game-title" data-i18n="secret_title">Anime Paradise X</h3>
             <div class="game-live is-soon">
               <span class="game-live-num" data-i18n="soon">Em breve</span>
             </div>
-            <p class="game-sub" data-i18n="secret_note">Nome revelado em breve.</p>
-            <p class="game-desc" data-i18n="game_4_desc">Um novo projeto da NeoX está em desenvolvimento. Mais detalhes em breve.</p>
+            <p class="game-sub" data-i18n="secret_note">Novidades no Discord.</p>
+            <p class="game-desc" data-i18n="game_4_desc">Explore novos mundos de anime, derrote inimigos para ganhar moedas e recrute campeões ainda mais fortes.</p>
           </div>
           <div class="game-actions">
             <button type="button" disabled class="btn btn-quiet">
               <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="play_soon">Play Now Coming Soon</span>
             </button>
-            <button type="button" disabled class="btn btn-quiet">
-              <svg class="icon" aria-hidden="true"><use href="#i-discord"/></svg><span data-i18n="discord_soon">Discord Coming Soon</span>
-            </button>
+            <a href="https://discord.gg/yACDzUah8Z" target="_blank" rel="noopener noreferrer" class="btn btn-soft">
+              <svg class="icon" aria-hidden="true"><use href="#i-discord"/></svg><span data-i18n="game_discord">Game Discord</span>
+            </a>
           </div>
         </article>
       </div>
@@ -1733,22 +1732,8 @@ window.NEOX_CONFIG = Object.freeze({
       }
     },
     {
-      slug: 'reject', name: 'Reject', initials: 'RJ', img: 'assets/reject.png', role: 'role_ui',
-      roblox: 'https://www.roblox.com/pt/users/1569820932/profile',
-      pt: {
-        tag: 'UI/UX maker.',
-        bio: 'Desenha menus, HUD e telas dos jogos.',
-        duties: ['Menus e interfaces', 'HUD', 'Usabilidade']
-      },
-      en: {
-        tag: 'UI/UX maker.',
-        bio: 'Designs the menus, HUD and screens of the games.',
-        duties: ['Menus and interfaces', 'HUD', 'Usability']
-      }
-    },
-    {
-      slug: 'moon', name: 'Moon', initials: 'MN', img: 'assets/moon.png', role: 'role_cm',
-      roblox: 'https://www.roblox.com/users/1587723048/profile',
+      slug: 'sg', name: 'Sg', initials: 'SG', img: 'assets/sg.png', role: 'role_cm',
+      roblox: 'https://www.roblox.com/pt/users/2362813178/profile',
       pt: {
         tag: 'Community manager.',
         bio: 'Cuida da comunidade no Discord e no grupo do Roblox.',
@@ -1766,7 +1751,7 @@ window.NEOX_CONFIG = Object.freeze({
   const i18n = {
     pt: {
       skip: 'Pular para o conteúdo', loading: 'Carregando…',
-      meta_desc: 'A NeoX Studio faz jogos no Roblox: Anime Paradise, Anime Crash e FREE FIRE MAX.', logo_alt: 'Logo da NeoX Studio', brand_aria: 'NeoX Studio — início', nav_main: 'Principal', nav_mobile: 'Menu mobile', footer_nav: 'Links do rodapé', dev_pager: 'Navegar entre perfis', v_ac_1: 'Anime Crash — combate e movimentação', v_ap_1: 'Anime Paradise — cinemática e interface', v_ap_2: 'Anime Paradise — movimentação', alt_ac_2: 'Missões e recompensas de Anime Crash', alt_ac_3: 'Árvore de habilidades de Anime Crash', alt_ap_models: 'Modelos de Anime Paradise', alt_secret: 'Novo jogo da NeoX (secreto)', team_role: 'carrossel', nav_home: 'Home', nav_about: 'Comunidade', nav_games: 'Jogos', nav_media: 'Trailers', nav_team: 'Equipe', nav_contact: 'Contato',
+      meta_desc: 'A NeoX Studio faz jogos no Roblox: Anime Paradise, Anime Crash e FREE FIRE MAX.', logo_alt: 'Logo da NeoX Studio', brand_aria: 'NeoX Studio — início', nav_main: 'Principal', nav_mobile: 'Menu mobile', footer_nav: 'Links do rodapé', dev_pager: 'Navegar entre perfis', v_ac_1: 'Anime Crash — combate e movimentação', v_ap_1: 'Anime Paradise — cinemática e interface', v_ap_2: 'Anime Paradise — movimentação', alt_ac_2: 'Missões e recompensas de Anime Crash', alt_ac_3: 'Árvore de habilidades de Anime Crash', alt_ap_models: 'Modelos de Anime Paradise', alt_secret: 'Anime Paradise X', team_role: 'carrossel', nav_home: 'Home', nav_about: 'Comunidade', nav_games: 'Jogos', nav_media: 'Trailers', nav_team: 'Equipe', nav_contact: 'Contato',
       hero_tag: 'Estúdio de jogos no Roblox',
       hero_title_1: 'Fazemos jogos', hero_title_2: 'no Roblox.',
       btn_explore: 'Ver os jogos',
@@ -1781,8 +1766,8 @@ window.NEOX_CONFIG = Object.freeze({
       game_1_desc: 'Explore mundos de anime, derrote inimigos para ganhar moedas e recrute campeões.',
       game_2_desc: 'Simulador de clique de anime. Viva aventuras épicas, desbloqueie habilidades e derrote chefes poderosos.',
       game_3_desc: 'Ranks, missões e recompensas diárias, com paraquedas, loot boxes e avatares para coletar.',
-      game_4_desc: 'Um novo projeto da NeoX está em desenvolvimento. Mais detalhes em breve.',
-      secret_title: 'Jogo secreto', secret_note: 'Nome revelado em breve.', secret_follow: 'Acompanhar no Discord', secret_btn: 'Revelação em breve',
+      game_4_desc: 'Explore novos mundos de anime, derrote inimigos para ganhar moedas e recrute campeões ainda mais fortes.',
+      secret_title: 'Anime Paradise X', secret_note: 'Novidades no Discord.', secret_follow: 'Acompanhar no Discord', secret_btn: 'Revelação em breve',
       btn_play: 'Jogar Agora', play_soon: 'Play Now Coming Soon', btn_preview: 'Ver Projeto', game_discord: 'Game Discord', discord_soon: 'Discord Coming Soon',
       media_tag: 'Vídeos e imagens', media_title: 'Gameplay',
       media_subtitle: 'Trechos de gameplay e imagens dos jogos.',
@@ -1826,7 +1811,7 @@ window.NEOX_CONFIG = Object.freeze({
     },
     en: {
       skip: 'Skip to content', loading: 'Loading…',
-      meta_desc: 'NeoX Studio makes Roblox games: Anime Paradise, Anime Crash and FREE FIRE MAX.', logo_alt: 'NeoX Studio logo', brand_aria: 'NeoX Studio — home', nav_main: 'Main', nav_mobile: 'Mobile menu', footer_nav: 'Footer links', dev_pager: 'Browse profiles', v_ac_1: 'Anime Crash — combat and movement', v_ap_1: 'Anime Paradise — cutscene and interface', v_ap_2: 'Anime Paradise — movement', alt_ac_2: 'Anime Crash missions and rewards', alt_ac_3: 'Anime Crash skill tree', alt_ap_models: 'Anime Paradise models', alt_secret: 'New NeoX game (secret)', team_role: 'carousel', nav_home: 'Home', nav_about: 'Community', nav_games: 'Games', nav_media: 'Trailers', nav_team: 'Team', nav_contact: 'Contact',
+      meta_desc: 'NeoX Studio makes Roblox games: Anime Paradise, Anime Crash and FREE FIRE MAX.', logo_alt: 'NeoX Studio logo', brand_aria: 'NeoX Studio — home', nav_main: 'Main', nav_mobile: 'Mobile menu', footer_nav: 'Footer links', dev_pager: 'Browse profiles', v_ac_1: 'Anime Crash — combat and movement', v_ap_1: 'Anime Paradise — cutscene and interface', v_ap_2: 'Anime Paradise — movement', alt_ac_2: 'Anime Crash missions and rewards', alt_ac_3: 'Anime Crash skill tree', alt_ap_models: 'Anime Paradise models', alt_secret: 'Anime Paradise X', team_role: 'carousel', nav_home: 'Home', nav_about: 'Community', nav_games: 'Games', nav_media: 'Trailers', nav_team: 'Team', nav_contact: 'Contact',
       hero_tag: 'Roblox game studio',
       hero_title_1: 'We make games', hero_title_2: 'on Roblox.',
       btn_explore: 'See the games',
@@ -1841,8 +1826,8 @@ window.NEOX_CONFIG = Object.freeze({
       game_1_desc: 'Explore anime worlds, defeat enemies to earn coins and recruit champions.',
       game_2_desc: 'Anime clicker simulator. Live epic adventures, unlock abilities and defeat powerful bosses.',
       game_3_desc: 'Ranks, missions and daily rewards, with parachutes, loot boxes and avatars to collect.',
-      game_4_desc: 'A new NeoX project is in development. More details coming soon.',
-      secret_title: 'Secret game', secret_note: 'Name revealed soon.', secret_follow: 'Follow on Discord', secret_btn: 'Reveal coming soon',
+      game_4_desc: 'Explore new anime worlds, defeat enemies to earn coins and recruit even stronger champions.',
+      secret_title: 'Anime Paradise X', secret_note: 'News on Discord.', secret_follow: 'Follow on Discord', secret_btn: 'Reveal coming soon',
       btn_play: 'Play Now', play_soon: 'Play Now Coming Soon', btn_preview: 'View Project', game_discord: 'Game Discord', discord_soon: 'Discord Coming Soon',
       media_tag: 'Videos and images', media_title: 'Gameplay',
       media_subtitle: 'Gameplay clips and images from the games.',
